@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Upload - MD Converter{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <h1>MD Converter</h1>
+    <p>Convert your DOCX or PDF files to Markdown.</p>
+
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" id="upload-form">
+        <div class="file-drop-zone" id="drop-zone">
+            <input type="file" name="file" id="file-input" accept=".docx,.pdf" required>
+            <p class="drop-text">Drag & drop a file here, or click to browse</p>
+            <p class="file-name" id="file-name"></p>
+        </div>
+
+        <button type="submit" id="submit-btn" disabled>Convert to Markdown</button>
+    </form>
+
+    <p class="hint">Supported formats: .docx, .pdf (max 20MB)</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fileInput = document.getElementById('file-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const fileName = document.getElementById('file-name');
+    const dropZone = document.getElementById('drop-zone');
+    const form = document.getElementById('upload-form');
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+            fileName.textContent = fileInput.files[0].name;
+            submitBtn.disabled = false;
+        }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            fileName.textContent = e.dataTransfer.files[0].name;
+            submitBtn.disabled = false;
+        }
+    });
+
+    form.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.textContent = 'Converting...';
+    });
+</script>
+{% endblock %}

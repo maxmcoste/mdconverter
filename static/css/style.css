@@ -1,0 +1,105 @@
+/* Upload page */
+.upload-container {
+    max-width: 600px;
+    margin: 4rem auto;
+    text-align: center;
+}
+
+.upload-container h1 {
+    margin-bottom: 0.5rem;
+}
+
+.file-drop-zone {
+    position: relative;
+    border: 2px dashed var(--pico-muted-border-color);
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    margin: 2rem 0;
+    transition: border-color 0.2s, background-color 0.2s;
+    cursor: pointer;
+}
+
+.file-drop-zone.dragover {
+    border-color: var(--pico-primary);
+    background-color: var(--pico-primary-focus);
+}
+
+.file-drop-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.drop-text {
+    color: var(--pico-muted-color);
+    margin: 0;
+}
+
+.file-name {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--pico-primary);
+}
+
+.hint {
+    font-size: 0.85rem;
+    color: var(--pico-muted-color);
+}
+
+/* Flash messages */
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.flash-error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    border: 1px solid #f5c6cb;
+}
+
+/* Editor page */
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+}
+
+.editor-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.editor-title h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.back-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.editor-actions button {
+    margin: 0;
+    padding: 0.5rem 1.25rem;
+    width: auto;
+}
+
+/* Make EasyMDE fill available space */
+.EasyMDEContainer .CodeMirror {
+    min-height: 400px;
+}
